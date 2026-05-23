@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  background: #02030a;
+  color: #e7eaf2;
+  overflow: hidden;
+}
+
+/* Overlay mode — fully transparent so Electron can composite over other apps. */
+:root:has(.overlay-root),
+html:has(.overlay-root),
+body:has(.overlay-root) {
+  background: transparent !important;
+}
+.overlay-root {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  pointer-events: none; /* let clicks fall through */
+}
+.overlay-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+.overlay-rocket {
+  position: absolute;
+  top: 18%;
+  left: 0;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.45));
+}
+.overlay-signin {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: auto; /* this island re-enables clicks for the button */
+}
+
+/* Soft blue monitor glow */
+.monitor-glow {
+  background:
+    radial-gradient(120% 80% at 50% 60%, rgba(60, 120, 255, 0.18) 0%, rgba(0, 0, 0, 0) 60%),
+    radial-gradient(60% 40% at 50% 100%, rgba(80, 140, 255, 0.12) 0%, rgba(0, 0, 0, 0) 60%),
+    #02030a;
+}
+
+/* Tiny twinkling stars */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: white;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+/* Engine plume */
+@keyframes plume {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 1; }
+  50%      { transform: scaleY(1.4) scaleX(0.9); opacity: 0.85; }
+}
+.plume {
+  transform-origin: top center;
+  animation: plume 0.09s infinite;
+  filter: drop-shadow(0 0 8px rgba(255, 160, 60, 0.9));
+}
+
+/* Flag wave */
+@keyframes flag {
+  0%, 100% { transform: skewY(-3deg); }
+  50%      { transform: skewY(4deg); }
+}
+.flag-wave { transform-origin: left center; animation: flag 1.6s ease-in-out infinite; }
